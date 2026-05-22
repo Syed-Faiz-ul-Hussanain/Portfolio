@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Syed Faiz ul Hussanain | AI Engineer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#020617;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* =========================
+BACKGROUND
+========================= */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-2;
+    background:
+    radial-gradient(circle at top left,#1d4ed844,transparent 30%),
+    radial-gradient(circle at bottom right,#06b6d444,transparent 25%),
+    #020617;
+}
+
+/* Floating glowing circles */
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.4;
+    animation:float 12s infinite ease-in-out;
+}
+
+.circle:nth-child(1){
+    width:300px;
+    height:300px;
+    background:#2563eb;
+    top:10%;
+    left:5%;
+}
+
+.circle:nth-child(2){
+    width:260px;
+    height:260px;
+    background:#06b6d4;
+    top:55%;
+    right:5%;
+    animation-delay:2s;
+}
+
+.circle:nth-child(3){
+    width:220px;
+    height:220px;
+    background:#7c3aed;
+    bottom:5%;
+    left:35%;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px) translateX(0px);
+    }
+
+    50%{
+        transform:translateY(-40px) translateX(30px);
+    }
+
+    100%{
+        transform:translateY(0px) translateX(0px);
+    }
+}
+
+/* =========================
+PARTICLE LINES
+========================= */
+
+.grid-overlay{
+    position:fixed;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+    background-size:60px 60px;
+    z-index:-1;
+    mask-image:radial-gradient(circle at center, black 40%, transparent 90%);
+}
+
+/* =========================
+LAYOUT
+========================= */
+
+.container{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:60px 8%;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:60px;
+}
+
+.logo{
+    font-size:1.3rem;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:#cbd5e1;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* =========================
+HERO SECTION
+========================= */
+
+.hero{
+    display:grid;
+    grid-template-columns:360px 1fr;
+    gap:70px;
+    align-items:center;
+    min-height:85vh;
+}
+
+/* =========================
+PROFILE CARD
+========================= */
+
+.profile-card{
+    position:relative;
+    background:rgba(15,23,42,0.75);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:35px;
+    padding:35px;
+    backdrop-filter:blur(18px);
+    overflow:hidden;
+    box-shadow:
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 0 30px rgba(255,255,255,0.02);
+}
+
+.profile-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+    135deg,
+    rgba(255,255,255,0.05),
+    transparent,
+    rgba(56,189,248,0.05)
+    );
+}
+
+.profile-image{
+    position:relative;
+    width:240px;
+    height:240px;
+    margin:auto;
+    margin-bottom:25px;
+}
+
+.profile-image::before{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#38bdf8,#2563eb,#7c3aed);
+    animation:rotate 5s linear infinite;
+    z-index:-1;
+}
+
+@keyframes rotate{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+.profile-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:28px;
+    display:block;
+}
+
+.profile-card h2{
+    text-align:center;
+    font-size:2rem;
+    margin-bottom:12px;
+}
+
+.profile-card p{
+    text-align:center;
+    color:#94a3b8;
+    line-height:1.7;
+}
+
+.socials{
+    margin-top:28px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    /* Force container to sit on top of background meshes */
+    position: relative;
+    z-index: 20;
+}
+
+.socials a{
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.3s;
+    
+    /* Crucial elements to force mouse triggers and push layer depth forward */
+    position: relative;
+    z-index: 30;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+}
+
+.socials a:hover{
+    transform:translateY(-5px);
+    background:#2563eb;
+    color: white !important;
+}
+
+/* =========================
+INTRO SECTION
+========================= */
+
+.intro{
+    position:relative;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 18px;
+    border-radius:999px;
+    background:rgba(56,189,248,0.08);
+    border:1px solid rgba(56,189,248,0.15);
+    color:#38bdf8;
+    font-size:0.9rem;
+    margin-bottom:30px;
+}
+
+.intro h1{
+    font-size:5rem;
+    line-height:1.05;
+    font-weight:900;
+    margin-bottom:25px;
+}
+
+.intro h1 span{
+    background:linear-gradient(135deg,#38bdf8,#7c3aed);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.intro p{
+    max-width:850px;
+    color:#cbd5e1;
+    font-size:1.08rem;
+    line-height:1.9;
+    margin-bottom:35px;
+}
+
+/* =========================
+TERMINAL
+========================= */
+
+.terminal{
+    background:#020617;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    overflow:hidden;
+    margin-bottom:35px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.45);
+}
+
+.terminal-top{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 22px;
+    background:#0f172a;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+}
+
+.red{background:#ef4444;}
+.yellow{background:#facc15;}
+.green{background:#22c55e;}
+
+.terminal-body{
+    padding:30px;
+    font-family:'JetBrains Mono', monospace;
+    color:#38bdf8;
+    line-height:2;
+    overflow:auto;
+}
+
+.keyword{
+    color:#c084fc;
+}
+
+.string{
+    color:#4ade80;
+}
+
+.number{
+    color:#facc15;
+}
+
+.white{
+    color:#e2e8f0;
+}
+
+/* =========================
+BUTTONS
+========================= */
+
+.buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:16px 26px;
+    border-radius:16px;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.35s ease;
+}
+
+.primary{
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    color:white;
+    box-shadow:0 10px 30px rgba(37,99,235,0.35);
+}
+
+.primary:hover{
+    transform:translateY(-5px);
+}
+
+.secondary{
+    border:1px solid rgba(255,255,255,0.1);
+    background:rgba(255,255,255,0.03);
+    color:#fff;
+}
+
+.secondary:hover{
+    background:rgba(255,255,255,0.08);
+}
+
+/* =========================
+SKILLS
+========================= */
+
+.section{
+    margin-top:120px;
+}
+
+.section-title{
+    font-size:2.8rem;
+    margin-bottom:45px;
+    font-weight:800;
+}
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.skill-card{
+    position:relative;
+    padding:35px;
+    border-radius:28px;
+    background:rgba(15,23,42,0.7);
+    border:1px solid rgba(255,255,255,0.06);
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.skill-card:hover{
+    transform:translateY(-8px);
+    border-color:#38bdf8;
+}
+
+.skill-card::before{
+    content:"";
+    position:absolute;
+    top:-40%;
+    right:-20%;
+    width:180px;
+    height:180px;
+    background:rgba(56,189,248,0.08);
+    border-radius:50%;
+}
+
+.skill-card h3{
+    margin-bottom:20px;
+    color:#38bdf8;
+    font-size:1.3rem;
+}
+
+.skill-card ul{
+    list-style:none;
+}
+
+.skill-card li{
+    margin-bottom:12px;
+    color:#cbd5e1;
+}
+
+/* =========================
+PROJECTS
+========================= */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:35px;
+}
+
+.project-card{
+    position:relative;
+    background:rgba(15,23,42,0.75);
+    border-radius:30px;
+    padding:35px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.06);
+    transition:0.4s;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+    border-color:#06b6d4;
+}
+
+.project-card::before{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:rgba(124,58,237,0.09);
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+}
+
+.project-card h3{
+    font-size:1.5rem;
+    margin-bottom:18px;
+}
+
+.project-card p{
+    color:#cbd5e1;
+    line-height:1.8;
+    margin-bottom:22px;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.tag{
+    padding:8px 14px;
+    border-radius:999px;
+    background:#0f172a;
+    border:1px solid rgba(255,255,255,0.06);
+    color:#38bdf8;
+    font-size:0.85rem;
+}
+
+/* =========================
+FOOTER
+========================= */
+
+footer{
+    text-align:center;
+    margin-top:100px;
+    padding-bottom:40px;
+    color:#64748b;
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:1100px){
+
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .intro h1{
+        font-size:3.5rem;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .intro h1{
+        font-size:2.6rem;
+    }
+
+    .container{
+        padding:40px 6%;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+</div>
+
+<div class="grid-overlay"></div>
+
+<div class="container">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            FAIZ<span>.AI</span>
+        </div>
+
+     
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <!-- PROFILE CARD -->
+
+        <div class="profile-card">
+
+            <div class="profile-image">
+
+                <!-- Replace with your image -->
+                <img src="profile.jpeg" alt="Syed Faiz ul Hussanain">
+
+            </div>
+
+            <h2>Syed Faiz ul Hussanain</h2>
+
+            <p>
+                Artificial Intelligence Engineer focused on
+                scalable AI systems, low-level architectures,
+                distributed infrastructure, and production-grade ML.
+            </p>
+
+            <div class="socials">
+
+                <a href="mailto:faizulhussanainsyed@gmail.com" title="Email Me">G</a>
+                
+                <a href="https://linkedin.com/in/Syed-Faiz-ul-Hussanain" target="_blank" title="LinkedIn Profile">in</a>
+                
+                <a href="https://x.com/syedfaiz" target="_blank" title="X Profile">X</a>
+
+            </div>
+
+        </div>
+
+        <!-- INTRO -->
+
+        <div class="intro">
+
+            <div class="badge">
+                ⚡ AI Engineer • Distributed Systems • Computer Vision
+            </div>
+
+            <h1>
+                Building Intelligent Systems
+                <span>Beyond Tutorials.</span>
+            </h1>
+
+            <p>
+                High-performing Artificial Intelligence student with
+                strong engineering fundamentals and deep interest in
+                distributed architectures, retrieval systems, and
+                high-performance AI pipelines.
+
+                Built custom vector databases, RAG frameworks,
+                multi-camera inference systems, and low-level
+                neural network implementations from scratch.
+
+                Which is rare. Most applicants merely survive
+                one TensorFlow tutorial and immediately rename
+                themselves “AI Visionaries” on LinkedIn. Civilization
+                continues somehow.
+            </p>
+
+            <!-- TERMINAL -->
+
+            <div class="terminal">
+
+                <div class="terminal-top">
+
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+
+                </div>
+
+                <div class="terminal-body">
+
+<span class="keyword">const</span> engineer = {<br>
+
+&nbsp;&nbsp;name:
+<span class="string">"Syed Faiz ul Hussanain"</span>,<br>
+
+&nbsp;&nbsp;cgpa:
+<span class="number">3.94</span>,<br>
+
+&nbsp;&nbsp;specialization:
+<span class="string">"Artificial Intelligence"</span>,<br>
+
+&nbsp;&nbsp;skills:
+<span class="string">["Python","C++","PyTorch","Distributed Systems"]</span>,<br>
+
+&nbsp;&nbsp;status:
+<span class="string">"Designing scalable AI systems"</span><br>
+
+};
+
+                </div>
+
+            </div>
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <a href="mailto:faizulhussanainsyed@gmail.com"
+                   class="btn primary">
+                    Hire Me
+                </a>
+
+                <a href="https://github.com/Syed-Faiz-ul-Hussanain"
+                   target="_blank"
+                   class="btn secondary">
+                    View GitHub
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section class="section">
+
+        <h2 class="section-title">
+            Technical Expertise
+        </h2>
+
+        <div class="skills">
+
+            <div class="skill-card">
+
+                <h3>Languages</h3>
+
+                <ul>
+                    <li>Python</li>
+                    <li>C++</li>
+                    <li>SQL</li>
+                    <li>Bash</li>
+                    <li>Prolog</li>
+                </ul>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h3>AI / ML Stack</h3>
+
+                <ul>
+                    <li>PyTorch</li>
+                    <li>TensorFlow</li>
+                    <li>OpenCV</li>
+                    <li>Scikit-Learn</li>
+                    <li>Hugging Face</li>
+                </ul>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h3>Infrastructure</h3>
+
+                <ul>
+                    <li>Docker</li>
+                    <li>Linux</li>
+                    <li>Git</li>
+                    <li>OpenMP</li>
+                    <li>Vector Databases</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section class="section">
+
+        <h2 class="section-title">
+            Engineering Projects
+        </h2>
+
+        <div class="projects">
+
+            <div class="project-card">
+
+                <h3>
+                    Distributed Vector Database
+                </h3>
+
+                <p>
+                    Architected a peer-to-peer distributed vector
+                    database with custom sharding, indexing,
+                    and similarity routing across Dockerized nodes.
+                </p>
+
+                <div class="tags">
+
+                    <div class="tag">Python</div>
+                    <div class="tag">Docker</div>
+                    <div class="tag">Distributed Systems</div>
+
+                </div>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>
+                    AI Surveillance Framework
+                </h3>
+
+                <p>
+                    Designed a real-time multi-camera AI
+                    surveillance pipeline optimized for
+                    low-latency concurrent inference.
+                </p>
+
+                <div class="tags">
+
+                    <div class="tag">OpenCV</div>
+                    <div class="tag">Computer Vision</div>
+                    <div class="tag">GPU Pipelines</div>
+
+                </div>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>
+                    RAG Engineering Toolkit
+                </h3>
+
+                <p>
+                    Developed a modular Retrieval-Augmented
+                    Generation framework with semantic indexing,
+                    chunk optimization, and profiling wrappers.
+                </p>
+
+                <div class="tags">
+
+                    <div class="tag">RAG</div>
+                    <div class="tag">PyTorch</div>
+                    <div class="tag">Embeddings</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        © 2026 Syed Faiz ul Hussanain • Artificial Intelligence Engineer
+
+    </footer>
+
+</div>
+
+</body>
+</html>
